@@ -126,9 +126,9 @@ const ProjectCard = ({ project }: { project: ProjectType }) => {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group card-gray transition-ease flex w-full cursor-pointer flex-col items-center justify-start overflow-hidden rounded-lg"
+        className="group card-gray transition-ease flex h-full w-full cursor-pointer flex-col items-center justify-start overflow-hidden rounded-lg"
       >
-        <div className="relative flex h-60 w-full flex-col items-center justify-center overflow-hidden">
+        <div className="relative flex h-60 w-full shrink-0 flex-col items-center justify-center overflow-hidden">
           {thumbnail ? (
             <Image
               src={thumbnail}
@@ -141,13 +141,13 @@ const ProjectCard = ({ project }: { project: ProjectType }) => {
           )}
         </div>
         <div className="flex w-full flex-1 flex-col items-start gap-y-1 p-4">
-          <h3 className="text-text-black text-description line-clamp-1 font-semibold">
+          <h3 className="text-text-black text-description w-full font-semibold whitespace-normal [overflow-wrap:anywhere]">
             {title}
           </h3>
           <p className="text-text-white bg-background-black text-light text-small rounded-sm px-2 text-left">
             {`#${buildingEnum[buildingType]}`}
           </p>
-          <p className="text-text-white text-small pt-4">
+          <p className="text-text-white text-small mt-auto pt-4">
             {date.toLocaleDateString()}
           </p>
         </div>
