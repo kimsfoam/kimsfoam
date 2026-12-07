@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FlexCenter } from "@/ui/atom/flex-box";
+import { AnalyticsSettingsButton } from "@/ui/composite/site-analytics";
 import { NewspaperIcon, ViewfinderCircleIcon } from "@heroicons/react/24/solid";
 
 export const Footer = () => {
@@ -48,6 +49,7 @@ export const Footer = () => {
             >
               견적 자동화 개인정보처리방침
             </a>
+            <AnalyticsSettingsButton />
           </div>
         </div>
         <div className="flex w-full flex-row items-start justify-start gap-4">

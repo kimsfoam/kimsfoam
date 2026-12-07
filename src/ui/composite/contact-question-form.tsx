@@ -7,6 +7,7 @@ import {
   ProjectRegion,
 } from "@/lib/project-regions";
 import { submitQuote } from "@/lib/quote";
+import { trackSiteEvent } from "@/lib/site-analytics";
 import {
   CheckCircleIcon,
   ChatBubbleLeftRightIcon,
@@ -285,6 +286,7 @@ export const ContactQuestionForm = () => {
         privacyAgreed: true,
       });
       setResult(submitted);
+      trackSiteEvent("generate_lead");
     } catch {
       setError("접수 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.");
     } finally {

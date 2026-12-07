@@ -13,7 +13,7 @@ export const Gallery = () => {
   };
 
   return (
-    <section className="bg-background-gray/70 w-full py-16 2xl:px-8">
+    <section id="home-project-gallery" className="bg-background-gray/70 w-full scroll-mt-24 py-16 2xl:px-8">
       <div className="padding-outer flex flex-col items-start justify-start gap-y-2 sm:items-center">
         <h2 className="text-text-black font-extrabold">
           킴스폼의 생생한 시공 현장

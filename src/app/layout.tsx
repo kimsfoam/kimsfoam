@@ -4,6 +4,7 @@ import React from "react";
 import { fontClass } from "@/lib/font";
 import { Header } from "@/ui/layout/header";
 import { AuthProvider } from "@/app/authProvider";
+import { SiteAnalytics } from "@/ui/composite/site-analytics";
 import { Footer } from "@/ui/layout/footer";
 import { MobileHeader } from "@/ui/layout/mobile-header";
 import Script from "next/script";
@@ -51,6 +52,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <MobileHeader />
+          <SiteAnalytics />
         </AuthProvider>
         <Script
           src="//log1.toup.net/mirae_log_chat_common.js?adkey=trvbf"
