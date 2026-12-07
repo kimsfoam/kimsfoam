@@ -72,10 +72,16 @@ export function sanitizeAnalyticsLocation(value: string): string | null {
     const source = url.searchParams.get("utm_source");
     const medium = url.searchParams.get("utm_medium");
     const campaign = url.searchParams.get("utm_campaign");
+    const isNaverPowerlink = url.searchParams.getAll("n_campaign_type").join(",") === "1";
     if (source && sources.has(source)) {
       out.searchParams.set("utm_source", source);
       if (medium && media.has(medium)) out.searchParams.set("utm_medium", medium);
       if (campaign && campaigns.has(campaign)) out.searchParams.set("utm_campaign", campaign);
+    } else if (isNaverPowerlink) {
+      // Convert Naver's Powerlink flag to fixed labels. Do not forward search text, IDs, or raw query parameters.
+      out.searchParams.set("utm_source", "naver_search_ad");
+      out.searchParams.set("utm_medium", "cpc");
+      out.searchParams.set("utm_campaign", "kimsfoam_search");
     }
     return out.toString();
   } catch {
